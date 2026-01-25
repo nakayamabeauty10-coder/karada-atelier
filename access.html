@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>アクセス | からだのアトリエ - 浜松市の自費リハビリ施設</title>
+  <meta name="description" content="からだのアトリエへのアクセス。静岡県浜松市中央区幸1-15-27 1F。遠鉄バス「泉町」停より徒歩2分。駐車場3台完備。国道257号線沿い。">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .access-section {
+      background: var(--color-white);
+      padding: 4rem 2rem;
+    }
+
+    .access-main {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .map-container {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      height: 500px;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .access-details-card {
+      background: var(--color-bg);
+      border-radius: 16px;
+      padding: 2.5rem;
+    }
+
+    .access-details-card h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--color-primary);
+    }
+
+    .access-detail-list {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .access-detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .access-detail-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--color-primary-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.2rem;
+    }
+
+    .access-detail-content h3 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .access-detail-content p {
+      font-size: 1rem;
+      color: var(--color-text);
+      line-height: 1.8;
+    }
+
+    .access-detail-content a {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .access-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-top: 2rem;
+    }
+
+    .directions-section {
+      background: var(--color-bg);
+      padding: 4rem 2rem;
+    }
+
+    .directions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .direction-card {
+      background: var(--color-white);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .direction-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .direction-card h3 span {
+      font-size: 1.5rem;
+    }
+
+    .direction-steps {
+      list-style: none;
+    }
+
+    .direction-steps li {
+      display: flex;
+      gap: 1rem;
+      padding: 0.8rem 0;
+      border-bottom: 1px dashed var(--color-border);
+    }
+
+    .direction-steps li:last-child {
+      border-bottom: none;
+    }
+
+    .step-number {
+      width: 28px;
+      height: 28px;
+      background: var(--color-primary);
+      color: var(--color-white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      font-size: 0.95rem;
+      color: var(--color-text);
+      line-height: 1.6;
+    }
+
+    .parking-section {
+      background: var(--color-white);
+      padding: 4rem 2rem;
+    }
+
+    .parking-info {
+      max-width: 800px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .parking-image {
+      background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-white) 100%);
+      border-radius: 16px;
+      aspect-ratio: 16/9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .parking-details {
+      padding: 1rem;
+    }
+
+    .parking-details h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 1rem;
+    }
+
+    .parking-features {
+      list-style: none;
+    }
+
+    .parking-features li {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.6rem 0;
+      font-size: 1rem;
+      color: var(--color-text);
+    }
+
+    .parking-features .check {
+      width: 24px;
+      height: 24px;
+      background: var(--color-primary);
+      color: var(--color-white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .visit-area-section {
+      background: var(--color-primary-light);
+      padding: 4rem 2rem;
+    }
+
+    .visit-area-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .visit-area-badge {
+      display: inline-block;
+      background: var(--color-primary);
+      color: var(--color-white);
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .visit-area-content h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 1rem;
+    }
+
+    .visit-area-content p {
+      font-size: 1rem;
+      color: var(--color-text-muted);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .area-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+
+    .area-tag {
+      background: var(--color-white);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      color: var(--color-text);
+    }
+
+    @media (max-width: 768px) {
+      .access-main {
+        grid-template-columns: 1fr;
+      }
+
+      .map-container {
+        height: 350px;
+      }
+
+      .parking-info {
+        grid-template-columns: 1fr;
+      }
+
+      .parking-image {
+        max-width: 300px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="scrolled">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">療</span>
+      からだのアトリエ
+    </a>
+    <div class="nav-toggle" id="navToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <nav>
+      <ul id="navMenu">
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="service.html">サービス</a></li>
+        <li><a href="price.html">料金</a></li>
+        <li><a href="staff.html">スタッフ</a></li>
+        <li><a href="access.html" class="active">アクセス</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="contact.html">お問い合わせ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <p class="section-label" style="opacity: 1; transform: none;">ACCESS</p>
+    <h1>アクセス</h1>
+    <p>お車・バスでお越しいただけます</p>
+  </div>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <div class="breadcrumb-inner">
+      <ul>
+        <li><a href="index.html">ホーム</a></li>
+        <li>アクセス</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Access Section -->
+  <section class="access-section">
+    <div class="access-main">
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3278.8034751839287!2d137.7190!3d34.7108!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzTCsDQyJzM4LjkiTiAxMzfCsDQzJzA4LjQiRQ!5e0!3m2!1sja!2sjp!4v1700000000000!5m2!1sja!2sjp"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <div class="access-details-card">
+        <h2>からだのアトリエ</h2>
+        <div class="access-detail-list">
+          <div class="access-detail-item">
+            <div class="access-detail-icon">📍</div>
+            <div class="access-detail-content">
+              <h3>住所</h3>
+              <p>〒430-0923<br>静岡県浜松市中央区幸1-15-27 1F</p>
+            </div>
+          </div>
+          <div class="access-detail-item">
+            <div class="access-detail-icon">📞</div>
+            <div class="access-detail-content">
+              <h3>電話番号</h3>
+              <p><a href="tel:053-XXX-XXXX">053-XXX-XXXX</a></p>
+            </div>
+          </div>
+          <div class="access-detail-item">
+            <div class="access-detail-icon">🕐</div>
+            <div class="access-detail-content">
+              <h3>営業時間</h3>
+              <p>9:00〜20:00（最終受付19:00）</p>
+            </div>
+          </div>
+          <div class="access-detail-item">
+            <div class="access-detail-icon">📅</div>
+            <div class="access-detail-content">
+              <h3>定休日</h3>
+              <p>不定休（完全予約制）</p>
+            </div>
+          </div>
+          <div class="access-detail-item">
+            <div class="access-detail-icon">🅿️</div>
+            <div class="access-detail-content">
+              <h3>駐車場</h3>
+              <p>3台完備（無料）</p>
+            </div>
+          </div>
+        </div>
+        <div class="access-buttons">
+          <a href="https://maps.google.com/?q=静岡県浜松市中央区幸1-15-27" target="_blank" class="btn btn-primary">Googleマップで開く</a>
+          <a href="tel:053-XXX-XXXX" class="btn btn-secondary">電話する</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Directions Section -->
+  <section class="directions-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <p class="section-label">DIRECTIONS</p>
+        <h2 class="section-title">アクセス方法</h2>
+      </div>
+      <div class="directions-grid">
+        <div class="direction-card">
+          <h3><span>🚗</span>お車でお越しの方</h3>
+          <ol class="direction-steps">
+            <li>
+              <span class="step-number">1</span>
+              <span class="step-text">国道257号線を北上</span>
+            </li>
+            <li>
+              <span class="step-number">2</span>
+              <span class="step-text">ドン・キホーテを目印に進む</span>
+            </li>
+            <li>
+              <span class="step-number">3</span>
+              <span class="step-text">「幸1丁目」交差点付近</span>
+            </li>
+            <li>
+              <span class="step-number">4</span>
+              <span class="step-text">店舗前の駐車場をご利用ください</span>
+            </li>
+          </ol>
+        </div>
+        <div class="direction-card">
+          <h3><span>🚌</span>バスでお越しの方</h3>
+          <ol class="direction-steps">
+            <li>
+              <span class="step-number">1</span>
+              <span class="step-text">遠鉄バスに乗車</span>
+            </li>
+            <li>
+              <span class="step-number">2</span>
+              <span class="step-text">「泉町」停で下車</span>
+            </li>
+            <li>
+              <span class="step-number">3</span>
+              <span class="step-text">バス停から徒歩約2分</span>
+            </li>
+            <li>
+              <span class="step-number">4</span>
+              <span class="step-text">国道257号線沿いの1Fです</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parking Section -->
+  <section class="parking-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <p class="section-label">PARKING</p>
+        <h2 class="section-title">駐車場のご案内</h2>
+      </div>
+      <div class="parking-info">
+        <div class="parking-image">🅿️</div>
+        <div class="parking-details">
+          <h3>店舗前駐車場</h3>
+          <ul class="parking-features">
+            <li>
+              <span class="check">✓</span>
+              <span>3台分の駐車スペース</span>
+            </li>
+            <li>
+              <span class="check">✓</span>
+              <span>無料でご利用いただけます</span>
+            </li>
+            <li>
+              <span class="check">✓</span>
+              <span>店舗の目の前で安心</span>
+            </li>
+            <li>
+              <span class="check">✓</span>
+              <span>車椅子でもアクセスしやすい</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit Area Section -->
+  <section class="visit-area-section">
+    <div class="visit-area-content">
+      <span class="visit-area-badge">訪問エリア</span>
+      <h3>訪問リハビリの対応エリア</h3>
+      <p>
+        浜松市中央区を中心に、車で30分圏内を目安に訪問サービスを行っております。<br>
+        エリア外の場合も、別途ご相談に応じます。お気軽にお問い合わせください。
+      </p>
+      <div class="area-list">
+        <span class="area-tag">浜松市中央区</span>
+        <span class="area-tag">浜松市浜名区</span>
+        <span class="area-tag">浜松市天竜区（一部）</span>
+        <span class="area-tag">湖西市（一部）</span>
+      </div>
+      <a href="contact.html" class="btn btn-primary" style="margin-top: 2rem;">訪問エリアについて相談する</a>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="section-inner">
+      <h2>ご予約・お問い合わせはこちら</h2>
+      <p>完全予約制となっております。お電話またはお問い合わせフォームよりご連絡ください。</p>
+      <div class="cta-buttons">
+        <a href="contact.html" class="btn btn-white btn-lg">お問い合わせフォーム</a>
+        <a href="tel:053-XXX-XXXX" class="btn btn-outline btn-lg">053-XXX-XXXX</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3>からだのアトリエ</h3>
+        <p>浜松市中央区の自費リハビリテーション施設。<br>理学療法士による完全個室・マンツーマン対応で、<br>保険の制限なく納得いくまでケアいたします。</p>
+      </div>
+      <div class="footer-nav">
+        <h4>メニュー</h4>
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="service.html">サービス</a></li>
+          <li><a href="price.html">料金</a></li>
+          <li><a href="staff.html">スタッフ</a></li>
+          <li><a href="access.html">アクセス</a></li>
+          <li><a href="faq.html">よくある質問</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>お問い合わせ</h4>
+        <p>
+          〒430-0923<br>
+          静岡県浜松市中央区幸1-15-27 1F<br><br>
+          <a href="tel:053-XXX-XXXX">053-XXX-XXXX</a><br>
+          <a href="mailto:info@karada-atelier.jp">info@karada-atelier.jp</a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 からだのアトリエ All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Mobile navigation toggle
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navToggle.classList.remove('active');
+        navMenu.classList.remove('active');
+      });
+    });
+
+    // Section animations
+    gsap.utils.toArray('.section-label').forEach(el => {
+      gsap.to(el, {
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 85%',
+          toggleActions: 'play none none reverse'
+        },
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        ease: 'power3.out'
+      });
+    });
+
+    gsap.utils.toArray('.section-title').forEach(el => {
+      gsap.to(el, {
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 85%',
+          toggleActions: 'play none none reverse'
+        },
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        delay: 0.1,
+        ease: 'power3.out'
+      });
+    });
+
+    // Direction cards animation
+    gsap.to('.direction-card', {
+      scrollTrigger: {
+        trigger: '.directions-grid',
+        start: 'top 80%',
+        toggleActions: 'play none none reverse'
+      },
+      opacity: 1,
+      y: 0,
+      duration: 0.6,
+      stagger: 0.2,
+      ease: 'power3.out'
+    });
+
+    // CTA animation
+    gsap.to('.cta h2, .cta p, .cta-buttons', {
+      scrollTrigger: {
+        trigger: '.cta',
+        start: 'top 80%',
+        toggleActions: 'play none none reverse'
+      },
+      opacity: 1,
+      y: 0,
+      duration: 0.6,
+      stagger: 0.15,
+      ease: 'power3.out'
+    });
+  </script>
+</body>
+</html>

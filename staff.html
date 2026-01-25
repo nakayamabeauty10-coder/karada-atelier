@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>スタッフ紹介 | からだのアトリエ - 浜松市の自費リハビリ施設</title>
+  <meta name="description" content="からだのアトリエ代表・中山栞のプロフィール。理学療法士として総合病院での勤務経験を経て、2026年4月に開業。お一人おひとりに寄り添うケアを提供します。">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .staff-section {
+      background: var(--color-white);
+      padding: 5rem 2rem;
+    }
+
+    .staff-card {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .staff-photo {
+      position: relative;
+    }
+
+    .staff-photo-main {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-white) 100%);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8rem;
+      color: var(--color-primary);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .staff-photo-main::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 30%;
+      background: linear-gradient(to top, rgba(46, 125, 107, 0.1), transparent);
+    }
+
+    .staff-name-badge {
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--color-primary);
+      color: var(--color-white);
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .staff-name-badge h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .staff-name-badge p {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .staff-details {
+      padding-top: 1rem;
+    }
+
+    .staff-intro {
+      font-size: 1.1rem;
+      color: var(--color-text-muted);
+      line-height: 2;
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .staff-info-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .staff-info-item {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .staff-info-item dt {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      padding-top: 0.2rem;
+    }
+
+    .staff-info-item dd {
+      font-size: 1rem;
+      color: var(--color-text);
+      line-height: 1.8;
+    }
+
+    .message-section {
+      background: var(--color-primary-light);
+      padding: 5rem 2rem;
+    }
+
+    .message-card {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--color-white);
+      padding: 3rem;
+      border-radius: 16px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+
+    .message-card::before {
+      content: '"';
+      position: absolute;
+      top: 1rem;
+      left: 2rem;
+      font-size: 5rem;
+      font-family: Georgia, serif;
+      color: var(--color-primary);
+      opacity: 0.2;
+      line-height: 1;
+    }
+
+    .message-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .message-card h3 span {
+      color: var(--color-primary);
+    }
+
+    .message-card p {
+      font-size: 1.05rem;
+      color: var(--color-text);
+      line-height: 2.2;
+    }
+
+    .message-card p + p {
+      margin-top: 1.5rem;
+    }
+
+    .message-signature {
+      margin-top: 2rem;
+      text-align: right;
+      font-size: 1.1rem;
+      color: var(--color-text);
+    }
+
+    .philosophy-section {
+      background: var(--color-white);
+      padding: 5rem 2rem;
+    }
+
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .philosophy-card {
+      background: var(--color-bg);
+      padding: 2rem;
+      border-radius: 16px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .philosophy-icon {
+      width: 80px;
+      height: 80px;
+      background: var(--color-primary-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2rem;
+    }
+
+    .philosophy-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 1rem;
+    }
+
+    .philosophy-card p {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      line-height: 1.8;
+    }
+
+    @media (max-width: 768px) {
+      .staff-card {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .staff-photo {
+        max-width: 300px;
+        margin: 0 auto;
+      }
+
+      .staff-photo-main {
+        font-size: 5rem;
+      }
+
+      .staff-info-item {
+        grid-template-columns: 1fr;
+        gap: 0.3rem;
+      }
+
+      .message-card {
+        padding: 2rem;
+      }
+
+      .message-card::before {
+        font-size: 3rem;
+        left: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="scrolled">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">療</span>
+      からだのアトリエ
+    </a>
+    <div class="nav-toggle" id="navToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <nav>
+      <ul id="navMenu">
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="service.html">サービス</a></li>
+        <li><a href="price.html">料金</a></li>
+        <li><a href="staff.html" class="active">スタッフ</a></li>
+        <li><a href="access.html">アクセス</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="contact.html">お問い合わせ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <p class="section-label" style="opacity: 1; transform: none;">STAFF</p>
+    <h1>スタッフ紹介</h1>
+    <p>からだのアトリエを運営する理学療法士をご紹介します</p>
+  </div>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <div class="breadcrumb-inner">
+      <ul>
+        <li><a href="index.html">ホーム</a></li>
+        <li>スタッフ紹介</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Staff Section -->
+  <section class="staff-section">
+    <div class="staff-card">
+      <div class="staff-photo">
+        <div class="staff-photo-main">👩‍⚕️</div>
+        <div class="staff-name-badge">
+          <h2>中山 栞</h2>
+          <p>Shiori Nakayama</p>
+        </div>
+      </div>
+      <div class="staff-details">
+        <p class="staff-intro">
+          「一人ひとりのからだと、じっくり向き合いたい」<br>
+          その想いから、からだのアトリエを開業しました。<br>
+          保険の制限にとらわれず、納得いくまでケアさせていただきます。
+        </p>
+        <dl class="staff-info-grid">
+          <div class="staff-info-item">
+            <dt>資格</dt>
+            <dd>理学療法士（国家資格）</dd>
+          </div>
+          <div class="staff-info-item">
+            <dt>経歴</dt>
+            <dd>
+              総合病院リハビリテーション科 3年間勤務<br>
+              美容クリニック運営管理 1年間経験<br>
+              2026年4月「からだのアトリエ」開業
+            </dd>
+          </div>
+          <div class="staff-info-item">
+            <dt>得意分野</dt>
+            <dd>
+              肩・腰・膝の不調改善<br>
+              歩行改善・転倒予防<br>
+              姿勢改善
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Message Section -->
+  <section class="message-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <p class="section-label">MESSAGE</p>
+        <h2 class="section-title">代表メッセージ</h2>
+      </div>
+      <div class="message-card">
+        <h3><span>「</span>治して終わり」ではなく、一生涯のパートナーに</h3>
+        <p>
+          病院でのリハビリテーション業務に携わる中で、常にもどかしさを感じていました。「もっとケアしたいのに、時間が足りない」「回数制限があって、本当に必要なケアを届けられない」。そんな日々の中で、自費リハビリという選択肢に出会いました。
+        </p>
+        <p>
+          からだのアトリエでは、お一人おひとりに寄り添い、納得いくまでしっかりとケアさせていただきます。保険の制限がないからこそ、本当に必要なケアを、必要なだけ提供することができます。
+        </p>
+        <p>
+          私が目指すのは、「治して終わり」の関係ではありません。あなたのからだの専門家として、一生涯のパートナーでありたいと思っています。ちょっとした不調でも、お気軽にご相談ください。一緒に、健康な毎日をつくっていきましょう。
+        </p>
+        <p class="message-signature">
+          からだのアトリエ 代表　中山 栞
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy Section -->
+  <section class="philosophy-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <p class="section-label">PHILOSOPHY</p>
+        <h2 class="section-title">大切にしていること</h2>
+      </div>
+      <div class="philosophy-grid">
+        <div class="philosophy-card">
+          <div class="philosophy-icon">👂</div>
+          <h3>傾聴する</h3>
+          <p>お悩みや不安をじっくりお聞きします。からだの状態だけでなく、生活背景も理解した上でケアプランを考えます。</p>
+        </div>
+        <div class="philosophy-card">
+          <div class="philosophy-icon">🤝</div>
+          <h3>寄り添う</h3>
+          <p>一方的な施術ではなく、お客様と一緒にゴールを設定し、二人三脚で改善を目指します。</p>
+        </div>
+        <div class="philosophy-card">
+          <div class="philosophy-icon">📚</div>
+          <h3>伝える</h3>
+          <p>なぜ不調が起きるのか、どうすれば改善できるのかを、わかりやすくお伝えします。セルフケアの方法もお教えします。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="section-inner">
+      <h2>あなたのからだ、一緒に向き合いましょう</h2>
+      <p>お悩みをお聞かせください。最適なケアをご提案いたします。</p>
+      <div class="cta-buttons">
+        <a href="contact.html" class="btn btn-white btn-lg">お問い合わせ・ご予約</a>
+        <a href="service.html" class="btn btn-outline btn-lg">サービスを見る</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3>からだのアトリエ</h3>
+        <p>浜松市中央区の自費リハビリテーション施設。<br>理学療法士による完全個室・マンツーマン対応で、<br>保険の制限なく納得いくまでケアいたします。</p>
+      </div>
+      <div class="footer-nav">
+        <h4>メニュー</h4>
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="service.html">サービス</a></li>
+          <li><a href="price.html">料金</a></li>
+          <li><a href="staff.html">スタッフ</a></li>
+          <li><a href="access.html">アクセス</a></li>
+          <li><a href="faq.html">よくある質問</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>お問い合わせ</h4>
+        <p>
+          〒430-0923<br>
+          静岡県浜松市中央区幸1-15-27 1F<br><br>
+          <a href="tel:053-XXX-XXXX">053-XXX-XXXX</a><br>
+          <a href="mailto:info@karada-atelier.jp">info@karada-atelier.jp</a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 からだのアトリエ All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Mobile navigation toggle
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navToggle.classList.remove('active');
+        navMenu.classList.remove('active');
+      });
+    });
+
+    // Section animations
+    gsap.utils.toArray('.section-label').forEach(el => {
+      gsap.to(el, {
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 85%',
+          toggleActions: 'play none none reverse'
+        },
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        ease: 'power3.out'
+      });
+    });
+
+    gsap.utils.toArray('.section-title').forEach(el => {
+      gsap.to(el, {
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 85%',
+          toggleActions: 'play none none reverse'
+        },
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        delay: 0.1,
+        ease: 'power3.out'
+      });
+    });
+
+    // Philosophy cards animation
+    gsap.to('.philosophy-card', {
+      scrollTrigger: {
+        trigger: '.philosophy-grid',
+        start: 'top 80%',
+        toggleActions: 'play none none reverse'
+      },
+      opacity: 1,
+      y: 0,
+      duration: 0.6,
+      stagger: 0.15,
+      ease: 'power3.out'
+    });
+
+    // CTA animation
+    gsap.to('.cta h2, .cta p, .cta-buttons', {
+      scrollTrigger: {
+        trigger: '.cta',
+        start: 'top 80%',
+        toggleActions: 'play none none reverse'
+      },
+      opacity: 1,
+      y: 0,
+      duration: 0.6,
+      stagger: 0.15,
+      ease: 'power3.out'
+    });
+  </script>
+</body>
+</html>
