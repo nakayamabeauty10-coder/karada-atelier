@@ -1,0 +1,6 @@
+# robots.txt for karada-atelier.jp
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://karada-atelier.jp/sitemap.xml
