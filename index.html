@@ -832,6 +832,114 @@
         gap: 2rem;
       }
     }
+
+    /* ===== LINE & SNS STYLES ===== */
+    .btn-line {
+      background: #06C755;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-line:hover {
+      background: #05a648;
+      transform: translateY(-2px);
+    }
+
+    .btn-line svg {
+      flex-shrink: 0;
+    }
+
+    .cta-line-note {
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .footer-sns {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .sns-link {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .sns-line {
+      background: #06C755;
+      color: white;
+    }
+
+    .sns-line:hover {
+      background: #05a648;
+      transform: scale(1.1);
+    }
+
+    .sns-instagram {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: white;
+    }
+
+    .sns-instagram:hover {
+      transform: scale(1.1);
+    }
+
+    /* Fixed LINE Button */
+    .fixed-line-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #06C755;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 15px rgba(6, 199, 85, 0.4);
+      z-index: 999;
+      transition: all 0.3s ease;
+    }
+
+    .fixed-line-btn:hover {
+      background: #05a648;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(6, 199, 85, 0.5);
+      color: white;
+    }
+
+    .fixed-line-btn svg {
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 768px) {
+      .fixed-line-btn {
+        bottom: 15px;
+        right: 15px;
+        padding: 10px 16px;
+        font-size: 0.85rem;
+      }
+
+      .fixed-line-btn span {
+        display: none;
+      }
+
+      .fixed-line-btn {
+        padding: 14px;
+        border-radius: 50%;
+      }
+    }
   </style>
 </head>
 <body>
@@ -993,9 +1101,13 @@
       <h2>まずはお気軽にご相談ください</h2>
       <p>初回カウンセリングで、あなたのお悩みをじっくりお聞かせください。</p>
       <div class="cta-buttons">
-        <a href="contact.html" class="btn btn-white">お問い合わせ・ご予約</a>
-        <a href="contact.html" class="btn btn-outline-white">メールで相談する</a>
+        <a href="#LINE_URL" class="btn btn-line">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.82 2 10.5c0 2.55 1.25 4.84 3.23 6.5-.15.85-.5 2-.93 2.95-.1.25.1.5.35.45 1.15-.2 2.75-.7 3.85-1.2.95.3 2 .45 3.05.45 5.52 0 10-3.82 10-8.5S17.52 2 12 2z"/></svg>
+          LINE で相談・予約
+        </a>
+        <a href="contact.html" class="btn btn-white">お問い合わせフォーム</a>
       </div>
+      <p class="cta-line-note">＼ 24時間受付・お気軽にどうぞ ／</p>
     </div>
   </section>
 
@@ -1025,12 +1137,26 @@
           <span>開業準備中</span><br>
           <a href="mailto:info@karada-atelier.jp">info@karada-atelier.jp</a>
         </address>
+        <div class="footer-sns">
+          <a href="#LINE_URL" class="sns-link sns-line" aria-label="LINE公式アカウント">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.82 2 10.5c0 2.55 1.25 4.84 3.23 6.5-.15.85-.5 2-.93 2.95-.1.25.1.5.35.45 1.15-.2 2.75-.7 3.85-1.2.95.3 2 .45 3.05.45 5.52 0 10-3.82 10-8.5S17.52 2 12 2z"/></svg>
+          </a>
+          <a href="#INSTAGRAM_URL" class="sns-link sns-instagram" aria-label="Instagram">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+        </div>
       </div>
     </div>
     <div class="footer-bottom">
       <p><small>&copy; 2026 からだのアトリエ All Rights Reserved.</small></p>
     </div>
   </footer>
+
+  <!-- Fixed LINE Button -->
+  <a href="#LINE_URL" class="fixed-line-btn" aria-label="LINEで相談">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.82 2 10.5c0 2.55 1.25 4.84 3.23 6.5-.15.85-.5 2-.93 2.95-.1.25.1.5.35.45 1.15-.2 2.75-.7 3.85-1.2.95.3 2 .45 3.05.45 5.52 0 10-3.82 10-8.5S17.52 2 12 2z"/></svg>
+    <span>LINE相談</span>
+  </a>
 
   <script>
     // Register GSAP plugins
