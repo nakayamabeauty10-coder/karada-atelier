@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #574d40;
+  --color-accent: #b8a066;
+  --color-cream: #f5f2eb;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Noto Serif JP', serif;
+  color: var(--color-primary);
+  background-color: transparent;
+}
+
+/* 縦書きスタイル */
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* スクロールダウンアニメーション */
+.scroll-down {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.scroll-down::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.8));
+  animation: scrollLine 2s ease-in-out infinite;
+}
+
+@keyframes scrollLine {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  50.1% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* オーバーレイ */
+.overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(87, 77, 64, 0.3) 0%,
+    rgba(87, 77, 64, 0.5) 100%
+  );
+}
+
+/* セクションタイトル */
+.section-title {
+  @apply text-sm tracking-[0.3em] text-accent-gold mb-2;
+}
+
+.section-heading {
+  @apply text-3xl md:text-4xl font-light tracking-wider mb-8;
+}
+
+/* カスタムスクロールバー */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f2eb;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b8a066;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a08050;
+}
+
+/* 画像プレースホルダー */
+.placeholder-image {
+  background: linear-gradient(135deg, #d4cec0 0%, #b9b09c 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b5f4d;
+  font-size: 0.875rem;
+}
